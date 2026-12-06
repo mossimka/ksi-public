@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Support — Seller Insight for Kaspi</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5b6470;
+      --border: #e3e5e8;
+      --accent: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a20;
+        --text: #e8eaed;
+        --muted: #9aa3ad;
+        --border: #2c313a;
+        --accent: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    nav {
+      max-width: 720px;
+      margin: 24px auto 0;
+      padding: 0 32px;
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 720px;
+      margin: 16px auto 40px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    h1 { margin: 0 0 4px; font-size: 28px; line-height: 1.2; }
+    h2 { margin: 28px 0 8px; font-size: 19px; }
+    p, li { color: var(--text); }
+    .meta, .muted { color: var(--muted); }
+    a { color: var(--accent); font-weight: 600; }
+    ul, ol { padding-left: 22px; }
+    .notice {
+      margin: 22px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+    }
+    code { font-size: 0.92em; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    @media (max-width: 640px) {
+      nav { padding: 0 18px; }
+      main { margin: 8px 0 0; border-radius: 0; padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="./index.html">Seller Insight for Kaspi</a>
+  <a href="./privacy.html">Privacy</a>
+  <a href="./support.html">Support</a>
+</nav>
+<main>
+  <h1>Support</h1>
+  <p class="meta">Seller Insight for Kaspi · Independent browser extension</p>
+
+  <p>
+    Need help, found a bug, or have a privacy question? The fastest way to reach the maintainers is
+    the public issue tracker:
+  </p>
+
+  <div class="notice">
+    <strong>Report an issue:</strong>
+    <a href="https://github.com/mossimka/ksi-public/issues" target="_blank" rel="noopener noreferrer">github.com/mossimka/ksi-public/issues</a>
+  </div>
+
+  <h2>Before you report</h2>
+  <ul>
+    <li>Chrome version (from <code>chrome://version</code>).</li>
+    <li>Extension version (from <code>chrome://extensions</code>).</li>
+    <li>What you did and what you expected to happen.</li>
+    <li>Any error message shown in the side panel or the Options page.</li>
+  </ul>
+  <p class="muted">
+    Never paste your API key, full review author names or other personal data into an issue.
+  </p>
+
+  <h2>Common answers</h2>
+  <ul>
+    <li>The panel says “open a Kaspi product page” — the active tab is not a Kaspi.kz product page.</li>
+    <li>No analysis starts — open Options and make sure an API key is saved; the built-in demo mode works without one.</li>
+    <li>Privacy questions — see the <a href="./privacy.html">Privacy Policy</a>.</li>
+  </ul>
+
+  <p>
+    This extension is an independent project. It is not affiliated with, endorsed by, or operated by
+    Kaspi.kz.
+  </p>
+
+  <footer>
+    Seller Insight for Kaspi · Not affiliated with Kaspi.kz.
+  </footer>
+</main>
+</body>
+</html>

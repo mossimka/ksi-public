@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Seller Insight for Kaspi</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5b6470;
+      --border: #e3e5e8;
+      --accent: #0f766e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #171a20;
+        --text: #e8eaed;
+        --muted: #9aa3ad;
+        --border: #2c313a;
+        --accent: #2dd4bf;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    nav {
+      max-width: 760px;
+      margin: 24px auto 0;
+      padding: 0 32px;
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+    }
+    nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    main {
+      max-width: 760px;
+      margin: 16px auto 40px;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    h1 { margin: 0 0 4px; font-size: 30px; line-height: 1.2; }
+    h2 { margin: 32px 0 8px; font-size: 20px; }
+    p, li { color: var(--text); }
+    .meta, .muted { color: var(--muted); }
+    a { color: var(--accent); }
+    ul { padding-left: 22px; }
+    .notice {
+      margin: 24px 0;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 7%, transparent);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    th, td { padding: 9px 10px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+    code { font-size: 0.92em; }
+    footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+    @media (max-width: 640px) {
+      nav { padding: 0 18px; }
+      main { margin: 8px 0 0; border-radius: 0; padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="./index.html">Seller Insight for Kaspi</a>
+  <a href="./privacy.html">Privacy</a>
+  <a href="./support.html">Support</a>
+</nav>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Seller Insight for Kaspi · Last updated: 6 December 2026</p>
+
+  <p class="notice">
+    <strong>Seller Insight for Kaspi is an independent project.</strong> It is not affiliated with,
+    endorsed by, or operated by Kaspi.kz. “Kaspi” is used only to describe the website whose public
+    product and seller data the extension helps you read.
+  </p>
+
+  <p>
+    This policy explains what the browser extension <strong>Seller Insight for Kaspi</strong>
+    (“the extension”) processes, why, and what choices you have. The extension runs in your browser
+    and builds AI summaries of seller reviews on Kaspi.kz product pages.
+  </p>
+
+  <h2>1. Who is responsible</h2>
+  <p>
+    The extension is developed and published by the independent maintainers of Seller Insight for
+    Kaspi. For privacy questions, open an issue at
+    <a href="https://github.com/mossimka/ksi-public/issues" target="_blank" rel="noopener noreferrer">github.com/mossimka/ksi-public/issues</a>
+    or use the <a href="./support.html">support page</a>. No separate company or data controller
+    entity is claimed by this project.
+  </p>
+
+  <h2>2. What the extension processes</h2>
+  <table>
+    <thead>
+      <tr><th>Data</th><th>Why</th><th>Where it goes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Product ID, product title, seller name, price, rating, delivery details, review count</td>
+        <td>To show the sellers of the product you opened.</td>
+        <td>Read from the Kaspi page in your browser and kept in memory. The seller list is cached for up to 5 minutes on the Kaspi page.</td>
+      </tr>
+      <tr>
+        <td>Review text, rating and date of the selected seller</td>
+        <td>To build the summary, pros, cons, repeated complaints and sentiment.</td>
+        <td>Sent over HTTPS to the AI provider you choose (Anthropic by default, or an OpenAI-compatible endpoint you configure). Also cached for up to 24 hours in <code>chrome.storage.local</code>.</td>
+      </tr>
+      <tr>
+        <td>API key, provider, model, base URL, review limit and language</td>
+        <td>To call the AI provider and remember your settings.</td>
+        <td>Stored only in <code>chrome.storage.local</code> in your browser. The API key is read only by the extension's background service worker and is never sent to Kaspi.</td>
+      </tr>
+      <tr>
+        <td>Consent version and acceptance time</td>
+        <td>To remember that you accepted the data-use notice.</td>
+        <td>Stored only in <code>chrome.storage.local</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. What is removed before AI processing</h2>
+  <ul>
+    <li>Author names, nicknames and photos are not sent.</li>
+    <li>Order numbers and other order metadata are not sent.</li>
+    <li>Phone numbers and e-mail addresses found in review text are masked.</li>
+    <li>Links in review text are masked.</li>
+    <li>Only the review text, rating, date and seller name are used for the AI request.</li>
+  </ul>
+  <p>
+    Reviews are public content written by Kaspi users. Even after this cleaning, a review may
+    contain personal details that were written into the text itself. Do not use the extension if
+    you do not want selected review text sent to the AI provider you configure.
+  </p>
+
+  <h2>4. Sharing with AI providers</h2>
+  <p>
+    When you press <strong>Analyze</strong>, the extension sends the sanitized review data to the
+    AI service selected in Settings:
+  </p>
+  <ul>
+    <li><strong>Anthropic</strong> (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>) by default; or</li>
+    <li>an <strong>OpenAI-compatible endpoint</strong> whose base URL, model and key you enter. That provider's own privacy policy applies.</li>
+  </ul>
+  <p>
+    The extension does not operate a developer server, does not proxy your requests, and does not
+    collect analytics, telemetry, advertising identifiers or crash reports. Your data is not sold.
+    The only network requests the extension makes are to Kaspi.kz for public product/review data and
+    to the AI provider you configured.
+  </p>
+
+  <h2>5. Legal basis and consent</h2>
+  <p>
+    Before the first analysis, the extension shows a data-use notice and asks for your explicit
+    consent. Until you accept the current notice version, the extension does not read Kaspi reviews
+    or send data to an AI provider. You can decline and simply not use the extension. If the notice
+    changes materially, the version number is increased and the extension asks again.
+  </p>
+
+  <h2>6. Retention</h2>
+  <ul>
+    <li>Analysis results are cached in your browser for up to 24 hours.</li>
+    <li>The seller list is cached on the Kaspi page for up to 5 minutes.</li>
+    <li>Settings, API key and consent record stay in <code>chrome.storage.local</code> until you change them, clear extension data, or uninstall the extension.</li>
+    <li>The developer does not retain copies of your reviews, settings or API key.</li>
+  </ul>
+
+  <h2>7. Your choices and rights</h2>
+  <ul>
+    <li><strong>Delete the API key:</strong> open the extension Options and use “Delete key”.</li>
+    <li><strong>Withdraw consent / delete local data:</strong> remove the extension in <code>chrome://extensions</code>. This deletes its local storage, including settings, consent and cached results.</li>
+    <li><strong>Clear the cache:</strong> cached analyses expire automatically after 24 hours; removing the extension clears them immediately.</li>
+    <li><strong>Contact the AI provider:</strong> requests are made with your own API key, so the provider's data-subject process applies to its copy of the request.</li>
+  </ul>
+  <p>
+    If you are in a jurisdiction with additional rights (for example access, correction, deletion
+    or objection), contact the project through the <a href="./support.html">support page</a>. Because
+    the developer does not hold your data, most requests can be handled directly in your browser as
+    described above.
+  </p>
+
+  <h2>8. Security</h2>
+  <p>
+    The API key is stored locally and is read only by the extension's background service worker.
+    It is not injected into Kaspi pages or the side panel. AI requests use HTTPS. No security measure
+    is perfect; keep your API key private and revoke it with the provider if it is exposed.
+  </p>
+
+  <h2>9. Children</h2>
+  <p>
+    The extension is not directed to children under 13 (or the equivalent age in your jurisdiction)
+    and does not knowingly collect personal data from children.
+  </p>
+
+  <h2>10. International transfers</h2>
+  <p>
+    AI providers may process requests in countries other than yours. Their privacy policies describe
+    their transfer safeguards. The extension itself does not choose a server location; it calls the
+    endpoint you configure.
+  </p>
+
+  <h2>11. Changes to this policy</h2>
+  <p>
+    Material changes will be published on this page and reflected in a new consent version inside
+    the extension. The “Last updated” date at the top shows the current version.
+  </p>
+
+  <h2>12. Contact</h2>
+  <p>
+    Privacy questions and reports:
+    <a href="https://github.com/mossimka/ksi-public/issues" target="_blank" rel="noopener noreferrer">github.com/mossimka/ksi-public/issues</a>,
+    or the <a href="./support.html">support page</a>.
+  </p>
+
+  <footer>
+    Seller Insight for Kaspi · Independent browser extension · Not affiliated with Kaspi.kz.
+  </footer>
+</main>
+</body>
+</html>
