@@ -82,7 +82,7 @@
 </nav>
 <main>
   <h1>Privacy Policy</h1>
-  <p class="meta">Seller Insight for Kaspi · Last updated: 6 December 2026</p>
+  <p class="meta">Seller Insight for Kaspi · Last updated: 8 December 2026</p>
 
   <p class="notice">
     <strong>Seller Insight for Kaspi is an independent project.</strong> It is not affiliated with,
@@ -119,12 +119,17 @@
       <tr>
         <td>Review text, rating and date of the selected seller</td>
         <td>To build the summary, pros, cons, repeated complaints and sentiment.</td>
-        <td>Sent over HTTPS to the AI provider you choose (Anthropic by default, or an OpenAI-compatible endpoint you configure). Also cached for up to 24 hours in <code>chrome.storage.local</code>.</td>
+        <td>In the default “Free (no key)” mode: sent over HTTPS to the developer's relay and then to Z.AI (GLM, China). With your own key: sent directly to the AI provider you choose. Also cached for up to 24 hours in <code>chrome.storage.local</code>.</td>
+      </tr>
+      <tr>
+        <td>Random installation id (not an API key, not an account)</td>
+        <td>To count free requests per installation and enforce the daily limit.</td>
+        <td>Sent to the relay with each free request and stored in <code>chrome.storage.local</code>. It identifies an installation, not a person.</td>
       </tr>
       <tr>
         <td>API key, provider, model, base URL, review limit and language</td>
         <td>To call the AI provider and remember your settings.</td>
-        <td>Stored only in <code>chrome.storage.local</code> in your browser. The API key is read only by the extension's background service worker and is never sent to Kaspi.</td>
+        <td>Stored only in <code>chrome.storage.local</code> in your browser. A bring-your-own API key is read only by the extension's background service worker and is never sent to Kaspi or to the relay.</td>
       </tr>
       <tr>
         <td>Consent version and acceptance time</td>
@@ -154,14 +159,31 @@
     AI service selected in Settings:
   </p>
   <ul>
-    <li><strong>Anthropic</strong> (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>) by default; or</li>
-    <li>an <strong>OpenAI-compatible endpoint</strong> whose base URL, model and key you enter. That provider's own privacy policy applies.</li>
+    <li>
+      <strong>Free (no key) — default when the build includes it.</strong> Data goes to the
+      developer's relay (a Cloudflare Worker) over HTTPS and is forwarded to
+      <strong>Z.AI</strong> for processing with the GLM model in China. The provider API key is
+      stored as a server-side secret and is never sent to your browser. The relay does not store
+      prompts; it keeps only per-day request counters and HTTP status codes.
+    </li>
+    <li>
+      <strong>Anthropic</strong>
+      (<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>)
+      with your own key; or
+    </li>
+    <li>
+      an <strong>OpenAI-compatible endpoint</strong> whose base URL, model and key you enter. That
+      provider's own privacy policy applies.
+    </li>
   </ul>
   <p>
-    The extension does not operate a developer server, does not proxy your requests, and does not
-    collect analytics, telemetry, advertising identifiers or crash reports. Your data is not sold.
-    The only network requests the extension makes are to Kaspi.kz for public product/review data and
-    to the AI provider you configured.
+    The extension collects no analytics, telemetry, advertising identifiers or crash reports, and
+    your data is not sold. The network requests it makes are to Kaspi.kz for public product/review
+    data, to the relay when the free service is selected, and to the AI provider.
+  </p>
+  <p>
+    If you do not want review text to pass through the relay or be processed in China, choose
+    Anthropic or your own OpenAI-compatible provider in Settings.
   </p>
 
   <h2>5. Legal basis and consent</h2>
@@ -177,7 +199,8 @@
     <li>Analysis results are cached in your browser for up to 24 hours.</li>
     <li>The seller list is cached on the Kaspi page for up to 5 minutes.</li>
     <li>Settings, API key and consent record stay in <code>chrome.storage.local</code> until you change them, clear extension data, or uninstall the extension.</li>
-    <li>The developer does not retain copies of your reviews, settings or API key.</li>
+    <li>The developer does not retain copies of your reviews, prompts, settings or API key.</li>
+    <li>The relay keeps only per-day request counters, which expire after two days, and short-lived operational logs containing HTTP status codes rather than review text.</li>
   </ul>
 
   <h2>7. Your choices and rights</h2>
@@ -185,7 +208,8 @@
     <li><strong>Delete the API key:</strong> open the extension Options and use “Delete key”.</li>
     <li><strong>Withdraw consent / delete local data:</strong> remove the extension in <code>chrome://extensions</code>. This deletes its local storage, including settings, consent and cached results.</li>
     <li><strong>Clear the cache:</strong> cached analyses expire automatically after 24 hours; removing the extension clears them immediately.</li>
-    <li><strong>Contact the AI provider:</strong> requests are made with your own API key, so the provider's data-subject process applies to its copy of the request.</li>
+    <li><strong>Choose where data goes:</strong> switch to Anthropic or your own provider in Settings to stop using the relay.</li>
+    <li><strong>Contact the AI provider:</strong> the provider's data-subject process applies to its copy of the request. In the free mode the request is forwarded to Z.AI; with your own key it is made under your account.</li>
   </ul>
   <p>
     If you are in a jurisdiction with additional rights (for example access, correction, deletion
@@ -196,9 +220,11 @@
 
   <h2>8. Security</h2>
   <p>
-    The API key is stored locally and is read only by the extension's background service worker.
-    It is not injected into Kaspi pages or the side panel. AI requests use HTTPS. No security measure
-    is perfect; keep your API key private and revoke it with the provider if it is exposed.
+    With the free service, the provider key is stored as a Cloudflare secret in the relay and is
+    never included in the extension or sent to your browser. With your own key, it is stored locally
+    and read only by the extension's background service worker; it is not injected into Kaspi pages
+    or the side panel. AI requests use HTTPS. No security measure is perfect; if you use your own
+    key, keep it private and revoke it with the provider if it is exposed.
   </p>
 
   <h2>9. Children</h2>
@@ -209,9 +235,10 @@
 
   <h2>10. International transfers</h2>
   <p>
-    AI providers may process requests in countries other than yours. Their privacy policies describe
-    their transfer safeguards. The extension itself does not choose a server location; it calls the
-    endpoint you configure.
+    In the default free mode, requests are handled by Cloudflare's relay and then by Z.AI in China.
+    If you select Anthropic or another provider, that provider's location and transfer safeguards
+    apply as described in its privacy policy. Choosing your own provider is the way to avoid the
+    default cross-border route.
   </p>
 
   <h2>11. Changes to this policy</h2>
